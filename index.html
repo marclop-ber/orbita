@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Órbita</title>
+  <meta name="description" content="Órbita: tu música y tus videos, con sus portadas, en tu dispositivo, sin cuentas ni suscripciones.">
+  <meta name="theme-color" content="#0d0d0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Órbita">
+  <script>
+    // Tema antes de pintar, para que no parpadee
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('prisma:theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f6f6f5' : '#0d0d0e';
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.6-8.2a1 1 0 0 0 0-1.72L7.5 2.94A1 1 0 0 0 6 3.8z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4.5v15l10-7.5zM12 4.5v15l10-7.5z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M21 4.5v15l-10-7.5zM12 4.5v15L2 12z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m17 2 4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-repeat-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m17 2 4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10.5h1v4" stroke-width="2"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 7.5 6.2z"/></symbol>
+      <symbol id="i-heart-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 7.5 6.2z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m10 9.5 4.5 2.5-4.5 2.5z" fill="currentColor"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 3v13M6 10l6 6 6-6M3 15v6h18v-6"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9M16.5 3.5l4 4L8 20H4v-4z"/></symbol>
+      <symbol id="i-playnext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 6h11M3 12h8M3 18h8"/><path d="M15 11v8l6-4z" fill="currentColor"/></symbol>
+      <symbol id="i-pip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2.5" y="4" width="19" height="16"/><rect x="12" y="12" width="7" height="5" fill="currentColor"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-album" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></symbol>
+          <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+          <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5Z"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5M12 11v5"/></symbol>
+          <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.8.8 0 0 0-1-1A9.9 9.9 0 1 0 21.4 15.6a.8.8 0 0 0-1-1Z"/><circle cx="17.5" cy="5.5" r="1.2" fill="currentColor"/><circle cx="20.6" cy="9.4" r=".8" fill="currentColor"/></symbol>
+      <symbol id="i-mini" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="1.6" fill="currentColor"/></symbol> viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Fondo: la portada de lo que suena, desenfocada -->
+  <div class="bg" aria-hidden="true"><div class="amb" id="amb"></div><div class="amb-shade"></div></div>
+
+  <div class="app">
+    <header class="top">
+      <a class="logo" href="#/" aria-label="Órbita, inicio">
+        <svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--a3)"/><stop offset="1" style="stop-color:var(--a4)"/></linearGradient></defs><g transform="translate(256 256) rotate(-22)"><path d="M-226 0 A226 72 0 0 1 226 0" fill="none" stroke="url(#lgR)" stroke-width="30" stroke-linecap="round" opacity=".55"/></g><g class="logo-disc"><circle cx="256" cy="256" r="140" fill="url(#lgP)"/><circle cx="256" cy="256" r="112" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/><circle cx="256" cy="256" r="40" style="fill:var(--a3)"/><circle cx="256" cy="256" r="11" fill="#0e0e1a"/></g><g transform="translate(256 256) rotate(-22)"><path d="M-226 0 A226 72 0 0 0 226 0" fill="none" stroke="url(#lgR)" stroke-width="30" stroke-linecap="round"/><circle class="logo-moon" cx="146" cy="55" r="28" style="fill:var(--a4)"/></g></svg>
+        <span class="logo-t">órbita</span>
+      </a>
+      <nav class="tabs" aria-label="Secciones">
+        <a href="#/" data-r="home">Inicio</a>
+        <a href="#/artists" data-r="artists artist">Artistas</a>
+        <a href="#/albums" data-r="albums album">Discos</a>
+        <a href="#/songs" data-r="songs">Canciones</a>
+        <a href="#/playlists" data-r="playlists playlist">Listas</a>
+        <a href="#/resumen" data-r="resumen">Resumen</a>
+        <a href="#/favorites" data-r="favorites" aria-label="Me gusta" title="Me gusta"><svg class="i"><use href="#i-heart-fill"/></svg></a>
+        <a href="#/search" data-r="search" class="only-mobile" aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></a>
+      </nav>
+      <label class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Buscar…" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="ibtn sync-btn" id="syncBtn" data-act="sync" data-state="off" aria-label="Sincronizar tus dispositivos" title="Sincronizar tus dispositivos"><svg class="i"><use href="#i-cloud"/></svg></button>
+      <button class="ibtn theme-btn" data-act="theme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+        <svg class="i ic-sun"><use href="#i-sun"/></svg><svg class="i ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="btn grad up" data-act="import"><svg class="i"><use href="#i-upload"/></svg><span>Subir</span></button>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <!-- Reproductor: una cápsula de cristal flotante -->
+  <div class="dock" id="player">
+    <div class="dock-prog" aria-hidden="true"><i id="ring"></i></div>
+    <button class="dock-disc" data-act="open-np" aria-label="Abrir lo que suena"><span class="dock-art" id="pArt"></span></button>
+    <div class="dock-info" data-act="open-np">
+      <div class="dock-t" id="dockTitle">Nada sonando</div>
+      <div class="dock-a" id="dockArtist">Sube tu música para empezar</div>
+    </div>
+    <div class="dock-ctrl">
+      <button class="pbtn tog d-only" data-act="shuffle" aria-label="Aleatorio"><svg class="i"><use href="#i-shuffle"/></svg></button>
+      <button class="pbtn d-only" data-act="prev" aria-label="Anterior"><svg class="i"><use href="#i-prev"/></svg></button>
+      <button class="play-btn" data-act="toggle" aria-label="Reproducir o pausar"><svg class="i ic-play"><use href="#i-play"/></svg><svg class="i ic-pause"><use href="#i-pause"/></svg></button>
+      <button class="pbtn" data-act="next" aria-label="Siguiente"><svg class="i"><use href="#i-next"/></svg></button>
+      <button class="pbtn tog d-only" data-act="repeat" aria-label="Repetir"><svg class="i"><use href="#i-repeat"/></svg></button>
+    </div>
+    <div class="dock-seek d-only">
+      <span class="tCur">0:00</span>
+      <input type="range" class="range seek" min="0" max="1000" step="1" value="0" aria-label="Posición">
+      <span class="tDur">0:00</span>
+    </div>
+    <div class="dock-side d-only">
+      <button class="pbtn" data-act="mini" aria-label="Mini reproductor flotante" title="Mini reproductor flotante"><svg class="i"><use href="#i-mini"/></svg></button>
+      <button class="pbtn" data-act="open-lyrics" aria-label="Ver la letra" title="Letra"><svg class="i"><use href="#i-note"/></svg></button>
+      <button class="pbtn vid-only" data-act="watch" aria-label="Ver video" title="Ver video"><svg class="i"><use href="#i-film"/></svg></button>
+      <button class="pbtn fav fav-cur" data-act="fav-current" aria-label="Me gusta"><svg class="i off"><use href="#i-heart"/></svg><svg class="i on"><use href="#i-heart-fill"/></svg></button>
+      <button class="pbtn tog" data-act="queue" aria-label="A continuación"><svg class="i"><use href="#i-list"/></svg></button>
+      <button class="pbtn vol-btn" data-act="mute" aria-label="Silenciar"><svg class="i ic-vol"><use href="#i-volume"/></svg><svg class="i ic-mute"><use href="#i-mute"/></svg></button>
+      <input type="range" class="range vol" min="0" max="100" step="1" value="100" aria-label="Volumen">
+    </div>
+  </div>
+
+  <!-- Sonando ahora: escenario 3D -->
+  <section class="np" id="np" aria-hidden="true" aria-label="Sonando ahora">
+    <div class="np-bg" aria-hidden="true"><div class="np-glow" id="npGlow"></div><div class="np-shade"></div></div>
+    <header class="np-top">
+      <button class="ibtn" data-act="close-np" aria-label="Cerrar"><svg class="i"><use href="#i-down"/></svg></button>
+      <div class="np-switch" role="tablist">
+        <button data-act="mode-disc" class="seg" role="tab">Portada</button>
+        <button data-act="mode-vinyl" class="seg" role="tab">Vinilo</button>
+        <button data-act="mode-video" class="seg vid-only" role="tab">Video</button>
+        <button data-act="mode-lyrics" class="seg" role="tab">Letra</button>
+      </div>
+      <span class="np-tr"><button class="ibtn d-only" data-act="mini" aria-label="Mini reproductor flotante" title="Mini reproductor flotante"><svg class="i"><use href="#i-mini"/></svg></button>
+      <button class="ibtn" data-act="np-more" aria-label="Más opciones"><svg class="i"><use href="#i-more"/></svg></button></span>
+    </header>
+    <div class="np-body">
+      <div class="np-stage" id="stage">
+        <div class="scene" id="deck"><div class="np-cover" id="npArt"></div>
+          <div class="tt" id="tt" aria-hidden="true">
+            <div class="tt-platter"><div class="tt-rec"><div class="tt-label" id="ttLabel"></div><i class="tt-hole"></i></div></div>
+            <div class="tt-arm"><i class="tt-rod"></i><i class="tt-head"></i><i class="tt-pivot"></i></div>
+            <i class="tt-led"></i><i class="tt-knob"></i><span class="tt-rpm" id="ttRpm">33⅓</span>
+          </div>
+        </div>
+        <div class="lyrics" id="lyrics" aria-live="off"></div>
+        <div class="screen" id="screen">
+          <video id="video" muted playsinline webkit-playsinline preload="auto"></video>
+          <div class="screen-tools">
+            <button class="sbtn" data-act="pip" aria-label="Video flotante" title="Video flotante"><svg class="i"><use href="#i-pip"/></svg></button>
+            <button class="sbtn" data-act="fullscreen" aria-label="Pantalla completa" title="Pantalla completa"><svg class="i"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="np-info">
+        <div class="np-kicker" id="npKicker"></div>
+        <h2 class="np-title" id="npTitle"></h2>
+        <a class="np-artist" id="npArtist" href="#/"></a>
+        <div class="np-seek">
+          <input type="range" class="range seek" min="0" max="1000" step="1" value="0" aria-label="Posición">
+          <div class="np-times"><span class="tCur">0:00</span><span class="tRem">-0:00</span></div>
+        </div>
+        <div class="np-controls">
+          <button class="cbtn tog" data-act="shuffle" aria-label="Aleatorio"><svg class="i"><use href="#i-shuffle"/></svg></button>
+          <button class="cbtn" data-act="prev" aria-label="Anterior"><svg class="i"><use href="#i-prev"/></svg></button>
+          <button class="play-btn big" data-act="toggle" aria-label="Reproducir o pausar"><svg class="i ic-play"><use href="#i-play"/></svg><svg class="i ic-pause"><use href="#i-pause"/></svg></button>
+          <button class="cbtn" data-act="next" aria-label="Siguiente"><svg class="i"><use href="#i-next"/></svg></button>
+          <button class="cbtn tog" data-act="repeat" aria-label="Repetir"><svg class="i"><use href="#i-repeat"/></svg></button>
+        </div>
+        <div class="np-extra">
+          <button class="cbtn fav fav-cur" data-act="fav-current" aria-label="Me gusta"><svg class="i off"><use href="#i-heart"/></svg><svg class="i on"><use href="#i-heart-fill"/></svg></button>
+          <button class="cbtn tog" data-act="queue" aria-label="A continuación"><svg class="i"><use href="#i-list"/></svg></button>
+          <span class="np-vol">
+            <button class="cbtn vol-btn" data-act="mute" aria-label="Silenciar"><svg class="i ic-vol"><use href="#i-volume"/></svg><svg class="i ic-mute"><use href="#i-mute"/></svg></button>
+            <input type="range" class="range vol" min="0" max="100" step="1" value="100" aria-label="Volumen">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A continuación -->
+  <aside class="queue" id="queue" aria-label="A continuación">
+    <header class="queue-h">
+      <h3>A continuación</h3>
+      <button class="ibtn" data-act="close-queue" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="q-label">Sonando</div>
+    <div id="qNow"></div>
+    <div class="q-label">Después <button class="link" data-act="q-clear">Vaciar</button></div>
+    <div class="queue-list" id="qList"></div>
+    <div class="q-label">Sonido</div>
+    <div class="sound-opts" id="soundOpts"></div>
+  </aside>
+
+  <img class="peek" id="peek" alt="" aria-hidden="true">
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="menu" id="menu" role="menu" hidden></div>
+  <dialog class="dialog" id="dialog"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="dropzone" id="dropzone"><p>Suéltalo aquí<span>música · videos · carpetas · playlists</span></p></div>
+
+  <input type="file" id="fileInput" multiple accept="audio/*,video/*,.mp3,.m4a,.aac,.flac,.ogg,.oga,.opus,.wav,.webm,.mp4,.m4v,.mov,.mkv,.m3u,.m3u8,.pls,.xspf,.lrc" hidden>
+  <input type="file" id="folderInput" webkitdirectory multiple hidden>
+  <input type="file" id="videoInput" accept="video/*,.mp4,.m4v,.webm,.mov,.mkv" hidden>
+  <input type="file" id="playlistInput" multiple accept=".m3u,.m3u8,.pls,.xspf,.csv,.tsv,.txt,.xml,.json,text/*,application/json" hidden>
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="sync-config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

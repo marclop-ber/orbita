@@ -1,0 +1,9 @@
+.claude/
+.DS_Store
+Thumbs.db
+
+# Videoclips oficiales y musica con derechos de autor: solo para tu uso, no se suben a git
+music/*Official*
+music/*official*
+music/*MV*
+_test/
