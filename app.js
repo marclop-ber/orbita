@@ -4309,6 +4309,7 @@ function trackMeta(t) {
   return m;
 }
 async function uploadBlob(path, blob, label) {
+  SYNC.step = label.replace(/…$/, '').replace(/^Subiendo /, 'al subir ');
   setSyncStatus('busy', label);
   const { error } = await SYNC.sb.storage.from('orbita').upload(path, blob, { upsert: true, contentType: blob.type || 'application/octet-stream', cacheControl: '31536000' });
   if (error) {
@@ -4478,17 +4479,7 @@ async function syncAll() {
   SYNC.busy = true;
   setSyncStatus('busy', 'Sincronizando…');
   try {
-    // en un proyecto compartido con otra app, solo las cuentas autorizadas usan Órbita
-    if (!SYNC.member) {
-      const m = await SYNC.sb.from('orbita_members').select('user_id').eq('user_id', SYNC.user.id).maybeSingle();
-      if (m.error && !/does not exist|schema cache/i.test(m.error.message)) throw m.error;
-      if (!m.error && !m.data) {
-        SYNC.busy = false;
-        setSyncStatus('error', 'Tu cuenta todavía no está autorizada para Órbita: corre en Supabase la línea «insert into orbita_members…» con tu correo (está al final de supabase.sql) y toca «Sincronizar ahora».');
-        return;
-      }
-      SYNC.member = true;
-    }
+    SYNC.step = 'al traer lo de la nube';
     await syncPull();                         // primero lo nuevo de la nube (y en la primera vez, se junta)
     if (SYNC.meta.tombs?.length) {           // lo que borraste mientras no había conexión
       const tombs = SYNC.meta.tombs;
@@ -4497,19 +4488,31 @@ async function syncAll() {
       if (paths.length) await SYNC.sb.storage.from('orbita').remove(paths).catch(() => {});
       SYNC.meta.tombs = []; syncMetaSave();
     }
+    SYNC.step = 'al guardar tus listas y ajustes';
     if (!SYNC.lastSig) SYNC.lastSig = stateSig();
     if (!SYNC.meta.statePushed || (SYNC.meta.stateRev || 0) > (SYNC.meta.statePushed || 0)) {
       SYNC.meta.stateRev ||= Date.now();
       await syncPushItems([{ kind: 'state', id: 'main', data: { rev: SYNC.meta.stateRev, ...stateSnapshot() } }]);
       SYNC.meta.statePushed = SYNC.meta.stateRev; syncMetaSave();
     }
+    SYNC.step = 'al subir';
     await syncUpload();                       // lo que tienes aquí y falta allá
+    SYNC.step = 'al bajar';
     await syncDownloads();                    // lo que falta aquí
+    SYNC.step = '';
     SYNC.meta.at = Date.now(); syncMetaSave();
     setSyncStatus('idle', 'Sincronizado');
   } catch (e) {
     console.warn('sync', e);
-    setSyncStatus('error', /JWT|auth|401/i.test(e.message || '') ? 'Tu sesión venció: vuelve a entrar' : 'No se pudo sincronizar: lo intento de nuevo en un rato');
+    const m = String(e?.message || e?.error || e || '');
+    const where = SYNC.step ? ` (${SYNC.step})` : '';
+    setSyncStatus('error',
+      /JWT|expired|401/i.test(m) ? 'Tu sesión venció: vuelve a entrar'
+      : /row-level security|violates|403|unauthorized/i.test(m) ? `Supabase no dejó guardar${where}: vuelve a correr supabase.sql completo en tu proyecto. Detalle: ${m}`
+      : /bucket not found/i.test(m) ? 'Falta el espacio «orbita»: corre supabase.sql completo en este proyecto'
+      : /mime|content type/i.test(m) ? `Supabase no acepta ese tipo de archivo${where}. Detalle: ${m}`
+      : /failed to fetch|network|load failed/i.test(m) ? `Se cortó la conexión${where}: lo intento de nuevo en un rato`
+      : `No se pudo sincronizar${where}: ${m}. Lo intento de nuevo en un rato`);
   } finally { SYNC.busy = false; }
   if (SYNC.again) syncSoon(300);
   else if (SYNC.upQ.size || SYNC.artQ.size || SYNC.downQ.size) syncSoon(20000);
