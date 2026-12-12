@@ -1,6 +1,6 @@
 // Service worker: permite abrir Órbita sin conexión e instalarla como app.
 // La música no pasa por aquí: tus canciones viven en IndexedDB.
-const CACHE = 'orbita-v36';
+const CACHE = 'orbita-v42';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'sync-config.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
